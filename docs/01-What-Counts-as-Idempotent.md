@@ -50,7 +50,7 @@ HTTP defines which methods are meant to be idempotent, so that clients know what
 | `POST` | Not guaranteed | Process this, often by creating something new |
 | `PATCH` | Not guaranteed | Apply this change, which may be relative ("add 1") |
 
-This is a contract, not something HTTP enforces. A server whose `GET` handler charges a card breaks the contract, and clients will retry it anyway. In the other direction, a server can choose to make a particular `POST` idempotent.
+This is a contract, not something HTTP enforces. A server whose `GET` handler charges a card breaks the contract, and clients that trust the contract may still retry it. In the other direction, a server can choose to make a particular `POST` idempotent.
 
 ## Terms that are easy to confuse
 

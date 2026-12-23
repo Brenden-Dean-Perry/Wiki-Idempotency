@@ -30,7 +30,7 @@ The app can now retry until it gets an answer, without risking a second charge.
 
 ## Where the idea comes from
 
-The mathematician Benjamin Peirce introduced the word in 1870, from Latin *idem* (same) and *potent* (having power). He used it for algebraic elements that stay the same when multiplied by themselves, as 1 does: 1 × 1 = 1. Computing borrowed the term because failures make repetition unavoidable: messages get resent, jobs restart, and people double-click.
+The mathematician Benjamin Peirce introduced the word in 1870, from Latin *idem* (same) and *potent* (having power). He used it for algebraic elements that stay the same when multiplied by themselves, as 1 does: 1 × 1 = 1. The idea matters in computing because repetition is hard to avoid there: messages get resent, jobs restart, and people double-click.
 
 ## A first example
 

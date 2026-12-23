@@ -64,7 +64,9 @@ class Account
 
 The deposit is a relative change, yet repeating the request does nothing. A late duplicate is rejected for the same reason: it carries an old version.
 
-The catch is that `False` is ambiguous. Either the caller's own first attempt succeeded, or somebody else changed the account. The caller must read the current state to find out, and must not simply resend with the new version, because that could deposit twice.
+The version check and the update must happen as one indivisible (**atomic**) step. Otherwise, two requests can both pass the check before either one writes. The example is safe only because it runs on a single thread. A database can do both in one conditional `UPDATE`.
+
+The catch is that `False` is ambiguous. Either the caller's own first attempt succeeded, or somebody else changed the account. The balance alone may not reveal which, so the caller must not simply resend with the new version, because that could deposit twice. If the caller needs to know, record an ID with each deposit, or use technique 4.
 
 ## 4. Use an idempotency key
 
@@ -132,7 +134,7 @@ If the server crashes between the two, either order fails:
 - **Work first, then key:** the charge happened but no key was saved, so the retry charges again.
 - **Key first, then work:** the key was saved but the charge never happened, so the retry is told it is done.
 
-The fix is to put both in one **transaction**, a group of database changes that either all happen or none do.
+The fix is to keep both in the same database and save them in one **transaction**, a group of changes that either all happen or none do.
 
 ### Effects outside your database need their own protection
 
@@ -147,7 +149,7 @@ The solution is also the same: pass an idempotency key to that service, derived 
 
 ## Idempotency and "exactly once"
 
-Message queues usually offer **at-least-once delivery**: a message is resent until the receiver confirms it, so nothing is lost but duplicates are possible. The same uncertainty about lost replies means that no network can guarantee that a message is *delivered* exactly once.
+Message queues usually offer **at-least-once delivery**: a message is resent until the receiver confirms it, so nothing is lost but duplicates are possible. The same uncertainty about lost replies means that no protocol can guarantee that a message is *delivered* exactly once over a network that can lose messages.
 
 What you can get is each message *taking effect* once:
 
